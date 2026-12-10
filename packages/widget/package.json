@@ -1,7 +1,7 @@
 {
   "name": "@agent-voice-chat/widget",
   "version": "1.0.0",
-  "description": "Embeddable AI voice chat widget — add voice AI to any website with a single script tag",
+  "description": "Embeddable AI voice chat widget: add voice AI to any website with a single script tag",
   "main": "dist/agent-voice-chat.min.js",
   "module": "dist/agent-voice-chat.esm.js",
   "types": "dist/agent-voice-chat.d.ts",
@@ -36,5 +36,14 @@
     "embeddable",
     "webrtc",
     "socket.io"
-  ]
+  ],
+  "homepage": "https://github.com/nirholas/agent-voice-chat#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/agent-voice-chat.git",
+    "directory": "packages/widget"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/agent-voice-chat/issues"
+  }
 }

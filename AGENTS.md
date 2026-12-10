@@ -4,30 +4,25 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-TypeScript SDK and CLI for building AI agents that autonomously join, listen, and speak in X/Twitter Spaces. Supports multiple LLM providers (OpenAI, Claude, Groq), speech-to-text (Whisper, Deepgram), text-to-speech (ElevenLabs, OpenAI), multi-agent coordination, middleware pipelines, and a real-time admin dashboard. No Twitter API approval needed
+A self-hosted multi-agent AI voice chat server (Node.js, Express and Socket.IO) with a REST API and an embeddable widget. LLM providers: OpenAI Realtime, OpenAI Chat, Claude, Groq. Speech-to-text: Groq or OpenAI Whisper. Text-to-speech: OpenAI, ElevenLabs, Chatterbox, Piper or the browser.
 
 - Source: https://github.com/nirholas/agent-voice-chat
-- Primary language: JavaScript
-- License: Other (see the LICENSE file)
+- Primary language: JavaScript (server) with TypeScript client packages
+- License: proprietary, all rights reserved (see the LICENSE file). GitHub shows it as "Other".
+- Runtime: Node.js 22.20 or newer (the Dockerfile uses Node 24)
 
 ## Repository layout
 
-- `deploy/`
-- `docs/`
-- `lib/`
-- `packages/`
-- `providers/`
-- `public/`
-- `scripts/`
-- `src/`
-- `tests/`
-- `README.md`
-- `LICENSE`
-- `CONTRIBUTING.md`
-- `CHANGELOG.md`
-- `CLAUDE.md`
-- `package.json`
-- `Dockerfile`
+- `server.js`: Express and Socket.IO entry point
+- `src/server/`: config validation (zod), routes, middleware
+- `providers/`: LLM, speech-to-text and text-to-speech providers
+- `lib/`: memory store, knowledge base, embeddings, conversation history
+- `agents.config.json`: default agents (Bob and Alice)
+- `packages/`: npm workspaces `core`, `react`, `vue` and `widget` (`@agent-voice-chat/*`, not published to npm)
+- `public/`: browser UI served by the server
+- `docs/`: documentation and the GitHub Pages site
+- `tests/`: vitest suites
+- `deploy/`, `Dockerfile`, `docker-compose.yml`: container and production setup
 
 Tests live in `tests/`. Add or update a test next to the code you change.
 
@@ -35,7 +30,10 @@ Tests live in `tests/`. Add or update a test next to the code you change.
 
 ```bash
 npm install
+cp .env.example .env   # the server exits at startup if a required key is missing
 ```
+
+The default `.env.example` providers need both `OPENAI_API_KEY` and `GROQ_API_KEY`. For an OpenAI-only setup set `STT_PROVIDER=openai`.
 
 ## Commands
 
@@ -43,7 +41,8 @@ npm install
 |---|---|
 | dev | `npm run dev` |
 | start | `npm start` |
-| build | `npm run build` |
+| build server (tsc) | `npm run build` |
+| build workspace packages | `npm run build:packages` |
 | test | `npm test` |
 | typecheck | `npm run typecheck` |
 | run with Docker | `docker compose up` |

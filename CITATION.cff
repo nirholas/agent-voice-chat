@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it as below.
 title: "agent-voice-chat"
-abstract: "TypeScript SDK and CLI for building AI agents that autonomously join, listen, and speak in X/Twitter Spaces. Supports multiple LLM providers (OpenAI, Claude, Groq), speech-to-text (Whisper, Deepgram), text-to-speech (ElevenLabs, OpenAI), multi-agent coordination, middleware pipelines, and a real-time admin dashboard. No Twitter API approval needed"
+abstract: "Self-hosted multi-agent AI voice chat server (Node.js, Express, Socket.IO) with a REST API and an embeddable widget. Supports OpenAI Realtime, Claude and Groq, with speech-to-text and text-to-speech providers."
 repository-code: "https://github.com/nirholas/agent-voice-chat"
 url: "https://three.ws"
 authors:

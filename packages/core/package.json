@@ -1,7 +1,7 @@
 {
   "name": "@agent-voice-chat/core",
   "version": "1.0.0",
-  "description": "Core voice chat client — connection, audio, and message management",
+  "description": "Core voice chat client: connection, audio, and message management",
   "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
@@ -45,5 +45,14 @@
   ],
   "overrides": {
     "ws": "^8.23.0"
+  },
+  "homepage": "https://github.com/nirholas/agent-voice-chat#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/agent-voice-chat.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/agent-voice-chat/issues"
   }
 }

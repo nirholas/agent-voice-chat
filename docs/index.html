@@ -1,12 +1,111 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>agent-voice-chat documentation</title>
-<meta name="description" content="AI voice chat with two agents (Bob &amp; Alice) - speak to them and they speak back">
-<meta property="og:title" content="agent-voice-chat documentation">
-<meta property="og:description" content="AI voice chat with two agents (Bob &amp; Alice) - speak to them and they speak back">
+<title>agent-voice-chat: self-hosted multi-agent AI voice chat server and widget</title>
+<meta name="description" content="agent-voice-chat is a self-hosted Node.js server for real-time voice conversations with AI agents (OpenAI Realtime, Claude, Groq), with a REST API and an embeddable widget for any website, React or Vue.">
+<link rel="canonical" href="https://nirholas.github.io/agent-voice-chat/">
+<meta property="og:title" content="agent-voice-chat: self-hosted multi-agent AI voice chat server and widget">
+<meta property="og:description" content="agent-voice-chat is a self-hosted Node.js server for real-time voice conversations with AI agents (OpenAI Realtime, Claude, Groq), with a REST API and an embeddable widget for any website, React or Vue.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
+<meta property="og:url" content="https://nirholas.github.io/agent-voice-chat/">
+<meta property="og:site_name" content="agent-voice-chat">
+<meta property="og:image" content="https://nirholas.github.io/agent-voice-chat/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="agent-voice-chat: self-hosted multi-agent AI voice chat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="agent-voice-chat: self-hosted multi-agent AI voice chat server and widget">
+<meta name="twitter:description" content="agent-voice-chat is a self-hosted Node.js server for real-time voice conversations with AI agents (OpenAI Realtime, Claude, Groq), with a REST API and an embeddable widget for any website, React or Vue.">
+<meta name="twitter:image" content="https://nirholas.github.io/agent-voice-chat/assets/og.png">
+<link rel="alternate" type="text/plain" href="https://nirholas.github.io/agent-voice-chat/llms.txt" title="llms.txt">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#127908;</text></svg>">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "name": "agent-voice-chat",
+ "description": "agent-voice-chat is a self-hosted Node.js server for real-time voice conversations with AI agents (OpenAI Realtime, Claude, Groq), with a REST API and an embeddable widget for any website, React or Vue.",
+ "url": "https://nirholas.github.io/agent-voice-chat/",
+ "codeRepository": "https://github.com/nirholas/agent-voice-chat",
+ "programmingLanguage": [
+  "JavaScript",
+  "TypeScript"
+ ],
+ "runtimePlatform": "Node.js",
+ "author": {
+  "@type": "Person",
+  "name": "nirholas",
+  "url": "https://github.com/nirholas"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is agent-voice-chat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A Node.js server (Express and Socket.IO) that hosts voice conversations between a user and one or more AI agents. It supports OpenAI Realtime, OpenAI Chat, Claude and Groq, and ships a REST API plus an embeddable browser widget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I run it locally?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Clone the repository, run npm install, copy .env.example to .env, add your API keys and run npm start. Then open http://localhost:3000. Use Node.js 22.20 or newer (the Docker image uses Node 24)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which API keys do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the defaults in .env.example you need OPENAI_API_KEY and GROQ_API_KEY. Claude needs ANTHROPIC_API_KEY and ElevenLabs text-to-speech needs ELEVENLABS_API_KEY. The server checks the keys at startup and exits if one is missing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it without paying for text-to-speech?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Set TTS_PROVIDER=browser to use the browser's built-in speech synthesis, or run a self-hosted Chatterbox or Piper server and set TTS_PROVIDER=chatterbox or piper."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add it to my own website?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Build the widget in packages/widget and add a script tag with data-server and data-agent attributes, or use the React and Vue components in packages/react and packages/vue. These packages are not published to npm."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I protect the API?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Set API_KEY in .env. Requests to /api/* and /session/* then need an Authorization: Bearer header."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it run in Docker?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The repository includes a Dockerfile (Node 24) and a docker-compose.yml with volumes for memory and knowledge data and a health check on /api/health."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the license?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Proprietary, all rights reserved (see the LICENSE file). It is not an open-source license."
+   }
+  }
+ ]
+}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{--bg:#0b0d12;--panel:#12151d;--panel2:#161a24;--line:#242a38;--fg:#e7eaf3;
@@ -57,11 +156,12 @@ th{background:var(--panel2)}
 footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13.5px}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .badge{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
-</style></head><body>
+</style>
+</head><body>
 <header class="site"><div class="wrap">
   <a class="brand" href="./index.html">agent-voice-chat <span>docs</span></a>
   <nav class="top">
-    <a href="#start">Get started</a><a href="#examples">Examples</a>
+    <a href="#features">Features</a><a href="#start">Get started</a><a href="#faq">FAQ</a>
     <a href="./getting-started.md">Guide</a>
     <a href="https://github.com/nirholas/agent-voice-chat">GitHub</a>
   </nav>
@@ -69,53 +169,51 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 <div class="wrap">
 <section class="hero" style="border:0">
   <span class="eyebrow">nirholas / agent-voice-chat</span>
-  <h1>agent-voice-chat</h1>
-  <p class="lede">AI voice chat with two agents (Bob &amp; Alice) - speak to them and they speak back</p>
-  <div class="badges"><span class="badge">v1.0.0</span><span class="badge">SEE LICENSE IN LICENSE</span><span class="badge">TypeScript</span></div>
+  <h1>Self-hosted multi-agent AI voice chat</h1>
+  <p class="lede">agent-voice-chat is a Node.js server for real-time voice conversations with AI agents. Speak into the mic, the agents answer out loud. Add it to any website with a script tag, or use the React and Vue components.</p>
   <div class="cta">
     <a class="btn" href="#start">Get started</a>
     <a class="btn ghost" href="https://github.com/nirholas/agent-voice-chat">View source</a>
   </div>
-  <div class="install"><code>npm install</code><button class="copy" type="button">Copy</button></div>
+  <div class="install"><code>git clone https://github.com/nirholas/agent-voice-chat.git &amp;&amp; cd agent-voice-chat &amp;&amp; npm install</code><button class="copy" type="button">Copy</button></div>
 </section>
 
-<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>Features</h3><p>See the <a href="https://github.com/nirholas/agent-voice-chat#readme">full documentation</a> for details.</p></div><div class="card"><h3>Option 1 Self-host the server</h3><p>See the <a href="https://github.com/nirholas/agent-voice-chat#readme">full documentation</a> for details.</p></div><div class="card"><h3>Option 2 Embed anywhere no framework needed</h3><p>See the <a href="https://github.com/nirholas/agent-voice-chat#readme">full documentation</a> for details.</p></div><div class="card"><h3>Option 3 React</h3><p>See the <a href="https://github.com/nirholas/agent-voice-chat#readme">full documentation</a> for details.</p></div><div class="card"><h3>Option 4 Vue</h3><p>See the <a href="https://github.com/nirholas/agent-voice-chat#readme">full documentation</a> for details.</p></div><div class="card"><h3>Provider Comparison</h3><p>See the <a href="https://github.com/nirholas/agent-voice-chat#readme">full documentation</a> for details.</p></div></div></section>
+<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>Multi-agent rooms</h3><p>Several agents with their own personality and voice take turns in one room. The sample config defines Bob and Alice.</p></div><div class="card"><h3>Four LLM providers</h3><p>OpenAI Realtime over WebRTC, OpenAI Chat, Claude and Groq.</p></div><div class="card"><h3>Swappable speech</h3><p>Speech-to-text with Groq or OpenAI. Text-to-speech with OpenAI, ElevenLabs, Chatterbox, Piper or the browser.</p></div><div class="card"><h3>Memory and knowledge base</h3><p>Per-agent memory and document retrieval, with embeddings from OpenAI by default.</p></div><div class="card"><h3>Embeddable widget</h3><p>One script tag adds the chat to any site. React and Vue components live in the same repo.</p></div><div class="card"><h3>REST API and Swagger</h3><p>Manage agents, rooms and conversations over HTTP. Interactive docs are served at /api/docs.</p></div></div></section>
 
 <section id="start">
   <h2 class="sec">Get started</h2>
-  <p class="sub">Install it, then run your first command.</p>
-  <pre><code>npm install</code></pre>
-  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm run start</code></td><td><code>node server.js</code></td></tr><tr><td><code>npm run dev</code></td><td><code>node --watch server.js</code></td></tr><tr><td><code>npm run build</code></td><td><code>tsc</code></td></tr><tr><td><code>npm run typecheck</code></td><td><code>tsc --noEmit</code></td></tr><tr><td><code>npm run test</code></td><td><code>vitest run</code></td></tr></tbody></table>
-  <p><a href="./getting-started.md">Read the full getting started guide</a></p>
-</section>
-
-<section id="examples">
-  <h2 class="sec">Examples</h2>
-  <p class="sub">Taken directly from this repository's documentation.</p>
+  <p class="sub">Use Node.js 22.20 or newer (the Docker image uses Node 24). The server checks its API keys at startup and exits if one is missing.</p>
   <pre><code>git clone https://github.com/nirholas/agent-voice-chat.git
 cd agent-voice-chat
 npm install
-cp .env.example .env   # add your API key(s)
-npm start</code></pre><pre><code>cd packages/widget &amp;&amp; npm install &amp;&amp; npm run build
-# copy packages/widget/dist/agent-voice-chat.min.js next to your site&#x27;s assets</code></pre><pre><code>User speaks → Mic capture → Voice Activity Detection
-  ├─ WebRTC path: audio stream ↔ OpenAI Realtime API (bidirectional)
-  └─ Socket path: audio → Server STT → LLM → TTS → audio playback</code></pre>
-  <p><a href="./examples.md">More examples</a></p>
+cp .env.example .env   # add OPENAI_API_KEY and GROQ_API_KEY
+npm start              # then open http://localhost:3000</code></pre>
+  <p>To run on an OpenAI key alone, also set <code>STT_PROVIDER=openai</code> in <code>.env</code>. Embed the widget on a page after building it with <code>cd packages/widget &amp;&amp; npm install &amp;&amp; npm run build</code>.</p>
+  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm start</code></td><td><code>node server.js</code></td></tr><tr><td><code>npm run dev</code></td><td><code>node --watch server.js</code></td></tr><tr><td><code>npm test</code></td><td><code>vitest run</code></td></tr><tr><td><code>npm run typecheck</code></td><td><code>tsc --noEmit</code></td></tr></tbody></table>
+  <p><a href="./getting-started.md">Read the full getting started guide</a></p>
+</section>
+
+<section id="faq">
+  <h2 class="sec">FAQ</h2>
+  <p class="sub">Answers come from the code and docs in this repository.</p>
+  <div class="grid"><div class="card"><h3>What is agent-voice-chat?</h3><p>A Node.js server (Express and Socket.IO) that hosts voice conversations between a user and one or more AI agents. It supports OpenAI Realtime, OpenAI Chat, Claude and Groq, and ships a REST API plus an embeddable browser widget.</p></div><div class="card"><h3>How do I run it locally?</h3><p>Clone the repository, run npm install, copy .env.example to .env, add your API keys and run npm start. Then open http://localhost:3000. Use Node.js 22.20 or newer (the Docker image uses Node 24).</p></div><div class="card"><h3>Which API keys do I need?</h3><p>With the defaults in .env.example you need OPENAI_API_KEY and GROQ_API_KEY. Claude needs ANTHROPIC_API_KEY and ElevenLabs text-to-speech needs ELEVENLABS_API_KEY. The server checks the keys at startup and exits if one is missing.</p></div><div class="card"><h3>Can I use it without paying for text-to-speech?</h3><p>Yes. Set TTS_PROVIDER=browser to use the browser's built-in speech synthesis, or run a self-hosted Chatterbox or Piper server and set TTS_PROVIDER=chatterbox or piper.</p></div><div class="card"><h3>How do I add it to my own website?</h3><p>Build the widget in packages/widget and add a script tag with data-server and data-agent attributes, or use the React and Vue components in packages/react and packages/vue. These packages are not published to npm.</p></div><div class="card"><h3>Can I protect the API?</h3><p>Set API_KEY in .env. Requests to /api/* and /session/* then need an Authorization: Bearer header.</p></div><div class="card"><h3>Does it run in Docker?</h3><p>Yes. The repository includes a Dockerfile (Node 24) and a docker-compose.yml with volumes for memory and knowledge data and a health check on /api/health.</p></div><div class="card"><h3>What is the license?</h3><p>Proprietary, all rights reserved (see the LICENSE file). It is not an open-source license.</p></div></div>
 </section>
 
 <section id="more">
   <h2 class="sec">Reference</h2>
   <div class="grid">
-    <a class="card" href="https://github.com/nirholas/agent-voice-chat#readme"><h3>Full README</h3><p>Complete reference documentation.</p></a>
-    <a class="card" href="./getting-started.md"><h3>Getting started</h3><p>Install, configure, and run.</p></a>
-    <a class="card" href="./examples.md"><h3>Examples</h3><p>Copy-paste snippets that work.</p></a>
+    <a class="card" href="https://github.com/nirholas/agent-voice-chat#readme"><h3>Full README</h3><p>Features, providers, configuration and project structure.</p></a>
+    <a class="card" href="./configuration.md"><h3>Configuration</h3><p>Every environment variable.</p></a>
+    <a class="card" href="./embedding.md"><h3>Embedding</h3><p>The widget, React and Vue.</p></a>
+    <a class="card" href="./api-reference.md"><h3>API reference</h3><p>REST routes and Socket.IO events.</p></a>
+    <a class="card" href="./deployment.md"><h3>Deployment</h3><p>Docker and production setup.</p></a>
     <a class="card" href="https://github.com/nirholas/agent-voice-chat/issues"><h3>Issues</h3><p>Report a bug or request a feature.</p></a>
   </div>
 </section>
 </div>
 <footer class="site"><div class="wrap">
   <a href="https://github.com/nirholas/agent-voice-chat">github.com/nirholas/agent-voice-chat</a>
-  &middot; Documentation generated from this repository's own README and manifest.
+  &middot; Proprietary, all rights reserved.
 </div></footer>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{

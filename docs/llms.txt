@@ -1,0 +1,19 @@
+# agent-voice-chat
+
+> Self-hosted multi-agent AI voice chat server (Node.js, Express, Socket.IO) with a REST API and an embeddable widget. Providers: OpenAI Realtime, OpenAI Chat, Claude, Groq; speech-to-text via Groq or OpenAI; text-to-speech via OpenAI, ElevenLabs, Chatterbox, Piper or the browser.
+
+## Docs
+
+- [Site](https://nirholas.github.io/agent-voice-chat/)
+- [Getting started](https://nirholas.github.io/agent-voice-chat/getting-started.md)
+- [Configuration](https://nirholas.github.io/agent-voice-chat/configuration.md)
+- [Embedding](https://nirholas.github.io/agent-voice-chat/embedding.md)
+- [API reference](https://nirholas.github.io/agent-voice-chat/api-reference.md)
+- [Deployment](https://nirholas.github.io/agent-voice-chat/deployment.md)
+- [README](https://github.com/nirholas/agent-voice-chat/blob/main/README.md)
+- [Full text for LLMs](https://github.com/nirholas/agent-voice-chat/blob/main/llms-full.txt)
+
+## Project
+
+- [Source](https://github.com/nirholas/agent-voice-chat)
+- [Issues](https://github.com/nirholas/agent-voice-chat/issues)

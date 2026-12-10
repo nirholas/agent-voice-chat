@@ -52,5 +52,14 @@
     "react",
     "hooks",
     "component"
-  ]
+  ],
+  "homepage": "https://github.com/nirholas/agent-voice-chat#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/agent-voice-chat.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/agent-voice-chat/issues"
+  }
 }
