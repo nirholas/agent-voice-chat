@@ -65,6 +65,21 @@ describe("Agent Control API routes", () => {
       expect(res.status).toBe(200)
       expect(res.body.headless).toBe(true)
     })
+
+    it("builds the session id from the CSPRNG, never Math.random", async () => {
+      const randomSpy = vi.spyOn(Math, "random").mockImplementation(() => {
+        throw new Error("Math.random must not be used for session ids")
+      })
+      try {
+        const first = await request(app).post("/api/agent/start").send({})
+        const second = await request(app).post("/api/agent/start").send({})
+        expect(first.status).toBe(200)
+        expect(first.body.sessionId).toMatch(/^[0-9a-z]+[0-9a-f]{12}$/)
+        expect(second.body.sessionId).not.toBe(first.body.sessionId)
+      } finally {
+        randomSpy.mockRestore()
+      }
+    })
   })
 
   describe("POST /api/agent/join", () => {
